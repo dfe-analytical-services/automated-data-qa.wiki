@@ -1,5 +1,8 @@
 This script just reads in your data and pulls out filter and indicator information. You can then refer to these when applying the template code snippets, they also serve as a quick check that all the expected filters and indicators are present in your file.
 
+***
+
+
 ### Reading in files
 In step 1, you can enter your file paths into the ```fread()``` function to get R to read the data in.
 
