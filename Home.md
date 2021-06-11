@@ -6,4 +6,6 @@ Each wiki page covers a snippet of code, and walks you through how to adapt it f
 
 To meet [RAP best practice](https://rsconnect/rsc/stats-production-guidance/rap.html#Publication_specific_automated_QA), you can start to take the snippets and adapt them further for publication-specific QA checks.
 
-Please contact us at statistics.DEVELOPMENT@education.gov.uk if you have any questions or feedback.
+
+## Contact
+statistics.DEVELOPMENT@education.gov.uk 
