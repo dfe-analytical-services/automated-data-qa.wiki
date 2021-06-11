@@ -1,5 +1,7 @@
 This snippet checks that for the given indicator, the LA subtotals add up to the region total. This can easily be amended to check for different geographic levels, or even further amended to check different filter groups.
 
+***
+
 ### Function overview
 The function takes the argument "indicator", so you just need to define which indicator you want to test, and run the function, e.g.
 
