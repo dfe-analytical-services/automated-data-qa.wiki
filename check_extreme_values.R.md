@@ -25,7 +25,7 @@ The function first takes the data and filters it by the defined geographic level
            flag_small = get(current_time) <= thresh_indicator_small)}
 ```
 
-The final part of the code snippet shows how you might use the flags to generate tables for above and below threshold data, which you can then explore.
+The final part of the code snippet shows how you might use the flags to generate tables for above and below threshold data, which you can then explore further.
 ```
 above_threshold <- avg_spend_outliers %>%  filter(flag_big == "TRUE")
 
