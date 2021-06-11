@@ -1,1 +1,1 @@
-This file just pulls together all the templates, and shows you how you might apply them in a single code script.
+This file pulls together all the templates, and shows you how you might apply them in a single code script.
