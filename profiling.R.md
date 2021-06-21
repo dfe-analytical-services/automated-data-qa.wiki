@@ -1,4 +1,4 @@
-This script shows how you can use the _profvis_ package to check for efficiencies in your code. In this example, we use the package to check which is faster, using a `for()` loop, or `lapply()`.
+This script shows how you can use the _profvis_ package to check for efficiencies in your code. In this example, we use the package to check which is faster, using a `for()` loop, or `lapply()`. For more information on interpreting _profvis_ profile outputs, please visit their [github page](https://rstudio.github.io/profvis/).
 
 ***
 
@@ -28,7 +28,15 @@ profvis({
   average_results<- dplyr::bind_rows(average_results_list)
 })
 ```
+outputs this flame graph profile, which tells us:
+* The code took 210 miliseconds to run
+* The dplyr `bind_rows()` call was the most time-intensive part of the code, taking 70ms to run
 
-outputs this profile:
+![](https://user-images.githubusercontent.com/75032474/122749323-1c2b1180-d285-11eb-8cd4-fc88c4b90772.png)
 
+When we run the equivalent to test the `for()` loop, we get this profile instead. If we click on the "data" tab, this tells us:
+* The code took 310 miliseconds to run
+* The rbind() call was the most time-intensive part of the code, taking 120ms to run
+![](https://user-images.githubusercontent.com/75032474/122750939-0dddf500-d287-11eb-9087-82cb66bd0eb1.png)
 
+Taken together, we can see that using `lapply()` is more efficient than using the `for()` loop. We can also see that `bind_rows()` is taking the most time, and look for further efficiencies here to improve our code. 
