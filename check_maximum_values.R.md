@@ -3,25 +3,15 @@ This snippet outputs the maximum values for all your indicators and time periods
 ***
 
 ### Function overview
-The function uses a for loop, based on the indicators defined in 0_get_file_info.R. This means it's telling R to go through every single indicator in your list of indicators, and apply the function to it.
+The function uses lapply to loop through a list and apply the function, based on the indicators defined in 0_get_file_info.R. This means it's telling R to go through every single indicator in your list of indicators, and apply the function to it.
 
-```for (indicator in all_of(indicators))```
+``` max_results_list <- lapply(indicators,get_max) ```
+
 
 
 ### Function details
-The first part of this snippet creates an empty data frame that we will fill in 
-```
-maximum_results<-data.frame(filters) %>% 
-  rbind("Indicator") %>% 
-  rbind("Maximum") %>% 
-  t() %>% 
-  row_to_names(row_number = 1) %>% 
-  as.data.frame()
-```
-
 In the function itself, we just take the data and filter it by a specified geographic level - it's set to National but you can change it as you wish. The code then groups the data by time period, and calculates the maximum for the indicator. The ```gather()``` call at the end of the code just pivots the data into a narrow format, so R can paste it into the empty data frame. 
 
-The final line of code tells R to paste the results into the data frame, so when R loops through the list of indicators, the final output is a table of time periods, indicators and their maximum values.
 
 ```
    max_group <- data %>% 
@@ -32,5 +22,9 @@ The final line of code tells R to paste the results into the data frame, so when
     select(all_of(filters),indicator) %>% 
     gather(indicator, "Maximum",-all_of(filters))
   
-  maximum_results <- maximum_results %>%  rbind(max_group)
+```
+After applying the function, the final line of code tells R to paste the results into the data frame, so when R loops through the list of indicators, the final output is a table of time periods, indicators and their maximum values.
+
+```
+max_results <- dplyr::bind_rows(max_results_list)
 ```
